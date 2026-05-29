@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#0B1230"
+    android:paddingLeft="16dp"
+    android:paddingTop="28dp"
+    android:paddingRight="16dp"
+    android:paddingBottom="20dp"
+    tools:context=".MainActivity">
+
+    <!-- TOP BAR -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:layout_marginBottom="12dp"
+        android:paddingTop="15dp" >
+
+        <!-- Logo + App Name -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <View
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:layout_marginEnd="10dp"
+                android:background="@drawable/bg_logo_dot" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="DoodleDraw"
+                android:textColor="@android:color/white"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:fontFamily="serif" />
+        </LinearLayout>
+
+        <!-- Undo -->
+        <ImageButton
+            android:id="@+id/btnUndo"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/bg_icon_button"
+            android:contentDescription="Undo"
+            android:padding="12dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_undo"
+            app:tint="#D9DCE8" />
+
+        <!-- Redo -->
+        <ImageButton
+            android:id="@+id/btnRedo"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/bg_icon_button"
+            android:contentDescription="Redo"
+            android:padding="12dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_redo"
+            app:tint="#D9DCE8" />
+
+        <!-- Save -->
+        <ImageButton
+            android:id="@+id/btnSave"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_icon_button"
+            android:contentDescription="Save"
+            android:padding="12dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_save"
+            app:tint="#D9DCE8" />
+    </LinearLayout>
+
+    <!-- DRAWING CANVAS -->
+    <FrameLayout
+        android:id="@+id/canvasContainer"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="4.7"
+        android:layout_marginBottom="12dp"
+        android:background="@drawable/shape_canvas_bg"
+        android:clipToPadding="false"
+        android:padding="10dp">
+
+        <com.example.doodledraw.DrawingCanvas
+            android:id="@+id/drawingView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <!-- Placeholder -->
+        <LinearLayout
+            android:id="@+id/placeholderLayout"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:src="@drawable/ic_brush_hint"
+                app:tint="#BEB6A8" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Draw anything here"
+                android:textColor="#BEB6A8"
+                android:textSize="16sp" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- CONTROLS CARD -->
+    <LinearLayout
+        android:id="@+id/controlsCard"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="2.7"
+        android:background="@drawable/bg_controls_card"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- SIZE ROW -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="52dp"
+                android:layout_height="wrap_content"
+                android:text="SIZE"
+                android:textColor="#8E96AE"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <!-- Brush Preview -->
+            <FrameLayout
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_brush_preview_circle">
+
+                <View
+                    android:id="@+id/brushPreviewDot"
+                    android:layout_width="12dp"
+                    android:layout_height="12dp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/bg_brush_preview_dot" />
+            </FrameLayout>
+
+            <!-- Slider -->
+            <SeekBar
+                android:id="@+id/seekBrushSize"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="5dp"
+                android:layout_marginEnd="5dp"
+                android:max="25"
+                android:progress="8"
+                android:progressTint="#E64A68"
+                android:thumbTint="#E64A68" />
+
+            <TextView
+                android:id="@+id/tvBrushSize"
+                android:layout_width="34dp"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="20"
+                android:textColor="@android:color/white"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <!-- Eraser -->
+            <ImageButton
+                android:id="@+id/btnEraser"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_icon_button"
+                android:contentDescription="Eraser"
+                android:padding="12dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_eraser"
+                app:tint="#B6BCD0" />
+        </LinearLayout>
+
+        <!-- Divider -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="12dp"
+            android:background="#243154" />
+
+        <!-- COLOR LABEL -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="COLOR"
+            android:textColor="#8E96AE"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <!-- COLOR PALETTE -->
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <View
+                    android:id="@+id/colorBlack"
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:layout_marginEnd="10dp"
+                    android:background="@drawable/color_black_circle" />
+
+                <View
+                    android:id="@+id/colorRed"
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:layout_marginEnd="10dp"
+                    android:background="@drawable/color_red_circle" />
+
+                <View
+                    android:id="@+id/colorOrange"
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:layout_marginEnd="10dp"
+                    android:background="@drawable/color_orange_circle" />
+
+                <View
+                    android:id="@+id/colorYellow"
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:layout_marginEnd="10dp"
+                    android:background="@drawable/color_yellow_circle" />
+
+                <View
+                    android:id="@+id/colorGreen"
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:layout_marginEnd="10dp"
+                    android:background="@drawable/color_green_circle" />
+
+                <View
+                    android:id="@+id/colorCyan"
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:layout_marginEnd="10dp"
+                    android:background="@drawable/color_cyan_circle" />
+
+                <View
+                    android:id="@+id/colorPurple"
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:layout_marginEnd="10dp"
+                    android:background="@drawable/color_purple_circle" />
+
+                <View
+                    android:id="@+id/colorPink"
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:layout_marginEnd="10dp"
+                    android:background="@drawable/color_pink_circle" />
+
+                <View
+                    android:id="@+id/colorGray"
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:layout_marginEnd="10dp"
+                    android:background="@drawable/color_gray_circle" />
+
+                <View
+                    android:id="@+id/colorWhite"
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:background="@drawable/color_white_circle" />
+            </LinearLayout>
+        </HorizontalScrollView>
+
+        <!-- CLEAR BUTTON -->
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnClear"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/selector_clear_btn"
+            android:backgroundTint="@null"
+            android:drawableStart="@drawable/ic_close"
+            android:drawablePadding="8dp"
+            android:drawableTint="#E94560"
+            android:gravity="center_vertical|center_horizontal"
+            android:textAlignment="center"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:text="CLEAR CANVAS"
+            android:textAllCaps="false"
+            android:textColor="#E94560"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.05" />
+    </LinearLayout>
+
+</LinearLayout>
